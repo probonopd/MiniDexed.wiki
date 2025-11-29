@@ -42,6 +42,7 @@ Common wiring mistakes include:
 * Off-by-one errors on the encoder wiring (the default wiring is five consecutive connections from +3V3 through GPIO 10, 9, 11, to GND).
 * Not mapping BCK/LCK/DATA on an I2S DAC to PCM CLK, FS, DIN properly.
 * Getting MIDI RX/TX the wrong way round (don't get me started on the number of times I've got pins 4 and 5 the wrong way round on DIN sockets, but let's not go there).
+* Accidentally using a pinout guide that includes wiringPi pin numbers. These are different to the Broadcom gpio pin numbering that MiniDexed uses. (There should be a place in hell reserved for the originator of this confusion). 
 
 ### No HDMI Boot Diagnostics
 
