@@ -252,6 +252,9 @@ Unfortunately, the FTP clients built into Windows 11 and macOS are known not to 
 * [MiniDexed Service Utility](https://github.com/probonopd/MiniDexed_Service_Utility) for PC
 * Total Commander for Windows
 * WinSCP for Windows
+* linux ftp
+
+BEWARE- the implementation defaults to ascii mode. If you're updating firmware manually you will need to explicitly switch to binary mode. 
 
 Sending the command `BYE` over FTP will reboot the system. This can be useful, e.g., to trigger a reboot after a firmware or configuration upload.
 
