@@ -118,7 +118,40 @@ __NOTE:__ If DNS-SD service discovery a.k.a. "Bonjour", "Zeroconf" is not availa
 
 ### Linux
 
-[rtpmidid](https://github.com/davidmoreno/rtpmidid) should work, although it has not been tested yet.
+[rtpmidid](https://github.com/davidmoreno/rtpmidid) works using both auto discovery and fixed connections in /etc/rtpmidid/default.ini.
+Use aconnect or equivalent gui tools to route midi data. 
+For example to forward from the kernel Through device to minidexed on rtpmidid:
+```me@linux:~$ aconnect 14:0 128:4```
+
+Here's an example output from aconect -l with vmpk sending to linux thru device which is then connected to minidexed:
+```
+me@linux:~$ aconnect -l
+client 0: 'System' [type=kernel]
+    0 'Timer           '
+        Connecting To: 145:0
+    1 'Announce        '
+        Connecting To: 145:0, 128:3
+client 14: 'Midi Through' [type=kernel]
+    0 'Midi Through Port-0'
+        Connecting To: 128:4
+        Connected From: 130:0
+client 128: 'rtpmidid' [type=user,pid=1404460]
+    0 'Network Export  '
+    1 'yamahapi        '
+    2 'wifimidi        '
+    4 'MiniDexed-pi2   '
+        Connected From: 14:0
+client 129: 'MIDI In' [type=user,pid=1247728]
+    0 'in              '
+client 130: 'MIDI Out' [type=user,pid=1247728]
+    0 'out             '
+        Connecting To: 14:0
+client 145: 'PipeWire-System' [type=user,pid=3114]
+    0 'input           '
+        Connected From: 0:1, 0:0
+client 146: 'PipeWire-RT-Event' [type=user,pid=3114]
+    0 'input  
+```
 
 ## UDP MIDI
 
