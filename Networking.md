@@ -24,7 +24,7 @@ __NOTE:__ Circle, which MiniDexed is built on, uses a [fork](https://github.com/
 ## Functionality
 
 * rtpMIDI a.k.a. "AppleMIDI"
-* UDP MIDI
+* UDP MIDI on port 1999
 * FTP (e.g., to update without taking the microSD card out of the Pi)
 * DNS-SD service discovery a.k.a. "Bonjour", "Zeroconf"
 * Logging over the network to a syslog server (useful for development and testing)
@@ -47,6 +47,9 @@ NetworkDNSServer=0
 NetworkFTPEnabled=0
 NetworkSyslogEnabled=0
 NetworkSyslogServerIPAddress=0
+UDPMIDIEnabled=0
+# Destination address for udp midi data. 0.0.0.0 disables transmit.
+UDPMIDIIPAddress=0.0.0.0
 ```
 
 Set `NetworkEnabled` to `1` if you would like to activate any networking functionality.
@@ -89,6 +92,7 @@ You will need this IP address to connect to MiniDexed over the network.
 ## rtpMIDI
 
 rtpMIDI (also known as  "AppleMIDI") allows you to send MIDI data from a host computer to MiniDexed.
+The data is sent using UDP but this is separate from the "UDP MIDI" functionality MiniDexed also supports (see below).
 
 This allows us to send MIDI e.g., from DAWs, Dexed on the PC, or even sysex for voices from the web browser using sites like [patches.fm](https://patches.fm).
 
@@ -155,7 +159,17 @@ client 146: 'PipeWire-RT-Event' [type=user,pid=3114]
 
 ## UDP MIDI
 
-Like rtpMIDI, UDP MIDI also allows you to send MIDI data from a host computer to MiniDexed.
+Like rtpMIDI, UDP MIDI also allows you to send and receive MIDI data with a host computer to MiniDexed.
+
+It listens on udp port 1999 and transmits to udp port 1999
+
+There are 2 configuration settings in minidexed.init:
+```
+# Allow send and receive of udp midi on port 1999
+UDPMIDIEnabled=0
+# Destination address for udp midi data. 0.0.0.0 disables transmit.
+UDPMIDIIPAddress=0.0.0.0
+```
 
 This can be used in conjunction with the [MIDI Button Navigation](https://github.com/probonopd/MiniDexed/wiki/Files#midi-button-navigation) functionality to simulate keys being pressed on the MiniDexed device (which is neat for e.g., test automation):
 
@@ -280,7 +294,9 @@ FTP allows you to access the contents of the microSD card inside the Raspberry P
 
 Username: `admin`, password: `admin`.
 
-Unfortunately, the FTP clients built into Windows 11 and macOS are known not to work with the FTP implementation currently being used in MiniDexed. The following FTP clients are known to work:
+Unfortunately, the FTP clients built into Windows 11 and macOS are known not to work with the FTP implementation currently being used in MiniDexed. The windows 11 ftp client can lock up the ftp server so don't even try.
+
+The following FTP clients are known to work:
 
 * [MiniDexed Service Utility](https://github.com/probonopd/MiniDexed_Service_Utility) for PC
 * Total Commander for Windows
