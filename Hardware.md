@@ -116,6 +116,9 @@ Given the wide range of ST7789 displays available, there is no guarantee that an
 
 [KY-040 rotary encoder](https://www.berrybase.de/en/components/passive-components/potentiometer/rotary-encoder/drehregler/rotary-encoder-mit-breakoutboard-ohne-gewinde-und-mutter) or similar.
 
+> [!NOTE]  
+> In recent versions of MiniDexed (2026-Jan) adding capacitors to the encoder **should be obsolete** due to changes in the code. As there is not yet much experience with omitting the capacitors, the instructions for their installation have not yet been removed.
+
 To improve precision, solder in 2 10nf capacitors: CLK to ground and DT to ground. Some breakout boards may even have empty pads for 0603 size capacitors to be soldered in.
 
 ![KY-040 Kondensatoren small](https://user-images.githubusercontent.com/104296205/219660134-614f4633-b2ed-4928-979d-0c96abf0907c.jpg)
