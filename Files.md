@@ -291,6 +291,7 @@ Configures the pinout for the optional KY-040 Rotary Encoder.
 * `EncoderEnabled` can be set to `0` if no encoder is attached.
 * `EncoderPinClock` sets the pin attached to one of the Rotary Encoder data pins ("clock" is a bit misleading but Rotary Encoders are labeled this way)
 * `EncoderPinData` sets the pin attached to the other of the Rotary Encoder data pins
+* `EncoderResolution` sets the encoder resolution to `full` (default) for a full step encoder, `half` for a half step encoder or `quarter` for a quarter step encoder (when unsure, leave the parameter at `full` and only change it, when you experience that you need multiple "clicks" to navigate the menu)
 * **deprecated:** `EncoderPinSwitch` sets the pin attached to the push button - **this is now configured with [Buttons](#Buttons)**
 
 ### Debug
