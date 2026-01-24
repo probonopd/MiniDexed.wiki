@@ -96,8 +96,8 @@ Here are some common display problems.
 ## Encoder and Button Problems
 
 * Encoder seems to work backwards.  The A/B or CLK/DT pins can sometimes be swapped over.  Either swap the wires or swap  the settings for EncoderPinClock and EncoderPinData.
-* Only every second or fourth rotary detent ("click") is registered in the menu.  `EncoderResolution` is probably misconfigured (see Files#ky-040-rotary-encoder).
-* Menu jumps multiple entries forwards/backwards on a single rotary detent ("click").  `EncoderResolution` is probably misconfigured (see Files#ky-040-rotary-encoder).
+* Only every second or fourth rotary detent ("click") is registered in the menu.  `EncoderResolution` is probably misconfigured (see [KY-040](Files#ky-040-rotary-encoder)).
+* Menu jumps multiple entries forwards/backwards on a single rotary detent ("click").  `EncoderResolution` is probably misconfigured (see [KY-040](Files#ky-040-rotary-encoder)).
 * Buttons aren't triggering the right actions.  Check that the right GPIO pins are configured and that there aren't any duplicates with the same action.
 * Long press or double click isn't working.  Double check the configuration and make sure "longpress" and "doubleclick" are spelt right!
 
