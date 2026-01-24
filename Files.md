@@ -286,14 +286,12 @@ EncoderPinClock=10
 EncoderPinData=9
 ```
 
-(The key `EncoderPinSwitch` is no longer used as of June 15, 2022, and can be removed.)
-
 Configures the pinout for the optional KY-040 Rotary Encoder.
 
 * `EncoderEnabled` can be set to `0` if no encoder is attached.
 * `EncoderPinClock` sets the pin attached to one of the Rotary Encoder data pins ("clock" is a bit misleading but Rotary Encoders are labeled this way)
 * `EncoderPinData` sets the pin attached to the other of the Rotary Encoder data pins
-* `EncoderPinSwitch` sets the pin attached to the push button
+* **deprecated:** `EncoderPinSwitch` sets the pin attached to the push button - **this is now configured with [Buttons](#Buttons)**
 
 ### Debug
 
