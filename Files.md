@@ -284,6 +284,7 @@ It is possible to use NoteOn/NoteOff messages as "MIDI buttons" too. This may be
 EncoderEnabled=1
 EncoderPinClock=10
 EncoderPinData=9
+EncoderResolution=full
 ```
 
 Configures the pinout for the optional KY-040 Rotary Encoder.
