@@ -157,13 +157,15 @@ The headphone jack on the Raspberry Pi is known to produce very low quality, noi
 
 PCM5102A and PCM5122 based DACs are supported.
 
-The [GY PCM5102 DAC module](https://github.com/dwhinham/mt32-pi/wiki/GY-PCM5102-DAC-module) ([schematic](https://todbot.com/blog/2023/05/16/cheap-stereo-line-out-i2s-dac-for-circuitpython-arduino-synths/)) (also its variant HW-823) and the [CJMCU 5102 DAC module](https://github.com/dwhinham/mt32-pi/wiki/CJMCU-5102-DAC-module) seem to be reasonably priced I2C DAC modules.
+The [GY PCM5102 DAC module](https://github.com/dwhinham/mt32-pi/wiki/GY-PCM5102-DAC-module) ([schematic](https://todbot.com/blog/2023/05/16/cheap-stereo-line-out-i2s-dac-for-circuitpython-arduino-synths/)) (also its variant HW-823) and the [CJMCU 5102 DAC module](https://github.com/dwhinham/mt32-pi/wiki/CJMCU-5102-DAC-module) seem to be reasonably priced I2S DAC modules.
 
 **Note:** it is common for cheap GY-PCM5102 modules to come with no solder bridges configured.  If you connect it up and there is no sound that is one of the first things to check.  Details of the required jumper settings [can be found here](https://github.com/dwhinham/mt32-pi/wiki/GY-PCM5102-DAC-module).
 
 Once again for any DIY solution, check the IO voltages are compatible with the Pi.  In the case of the GY-PCM5102 modules, they include an on-board power stabiliser to ensure 3V3 operation (and interface) when powered by 5V.
 
 HifiBerry DACs seem to use the same chips but are much higher priced.
+
+The chinese clone PiFi DAC+ v2.0 (PCM5122 based) work fine.
 
 The ES9023 based TeraDak.com board has been reported to work.
 
